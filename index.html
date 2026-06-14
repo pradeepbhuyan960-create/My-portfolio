@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akash Bhuyan — Web Design Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #15171A; --panel: #1D2024; --paper: #F6F3EC;
+      --accent: #E8633A; --mist: #8A8F96; --line: rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--paper); font-family: 'Inter', sans-serif; font-weight: 300; }
+    header { padding: 64px 64px 48px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(40px, 6vw, 68px); font-weight: 500; line-height: 1.1; max-width: 720px; margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 15px; line-height: 1.8; color: var(--mist); max-width: 520px; }
+    main { padding: 56px 64px 80px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .card { background: var(--panel); padding: 40px; display: flex; flex-direction: column; border-top: 2px solid transparent; transition: border-color 0.3s, background 0.3s; text-decoration: none; color: var(--paper); }
+    .card:hover { border-color: var(--accent); background: #23262B; }
+    .card-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .card-title { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 500; margin-bottom: 12px; }
+    .card-desc { font-size: 14px; line-height: 1.7; color: var(--mist); margin-bottom: 28px; flex-grow: 1; }
+    .card-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .card-arrow { transition: transform 0.3s; }
+    .card:hover .card-arrow { transform: translateX(4px); }
+    footer { padding: 40px 64px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer p { font-size: 13px; color: var(--mist); }
+    .footer-cta { font-size: 13px; color: var(--accent); text-decoration: none; }
+    @media (max-width: 760px) {
+      header { padding: 48px 24px 40px; }
+      main { padding: 40px 24px 56px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 32px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Web Design Portfolio</p>
+  <h1>Modern websites, built to feel <em>custom</em> — not templated.</h1>
+  <p class="lead">A small selection of recent design work. Each link below opens a full, live website — scroll through it the way a visitor would.</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="oberoi-inspired.html">
+      <p class="card-tag">Restaurant · Fine Dining</p>
+      <h2 class="card-title">Veda — Luxury Restaurant</h2>
+      <p class="card-desc">An Oberoi-inspired fine dining site with a hero slideshow, signature tasting menu, chef profile, guest reviews, and a full reservation form.</p>
+      <span class="card-cta">View live site <span class="card-arrow">→</span></span>
+    </a>
+    <a class="card" href="coffee-shop.html">
+      <p class="card-tag">Café · Specialty Coffee</p>
+      <h2 class="card-title">Drift Coffee</h2>
+      <p class="card-desc">A warm, modern roastery site with an animated hero, interactive menu tabs, a photo gallery, and store locations.</p>
+      <span class="card-cta">View live site <span class="card-arrow">→</span></span>
+    </a>
+    <a class="card" href="fashion-store.html">
+      <p class="card-tag">Fashion · E-Commerce</p>
+      <h2 class="card-title">Maison Noir</h2>
+      <p class="card-desc">A minimalist luxury fashion store with category collections, product showcases, a lookbook gallery, and newsletter signup.</p>
+      <span class="card-cta">View live site <span class="card-arrow">→</span></span>
+    </a>
+    <a class="card" href="agency-premium.html">
+      <p class="card-tag">Agency · Digital Studio</p>
+      <h2 class="card-title">Forge Studio</h2>
+      <p class="card-desc">A bold creative agency site with a custom cursor, animated marquee, services breakdown, and project showcase.</p>
+      <span class="card-cta">View live site <span class="card-arrow">→</span></span>
+    </a>
+  </div>
+</main>
+<footer>
+  <p>Designed and built by Akash Bhuyan · 2026</p>
+  <a class="footer-cta" href="#">Message me on Fiverr to start your project →</a>
+</footer>
+</body>
+  </html>
