@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORM — Strength & Performance Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:  #0A0A0B;
+      --dark:   #131315;
+      --panel:  #1A1A1D;
+      --red:    #FF3B30;
+      --steel:  #C9CCD1;
+      --gray:   #6F7177;
+      --white:  #F5F5F5;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--steel);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--black);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .l-word {
+      font-family: 'Anton', sans-serif;
+      font-size: 64px; letter-spacing: 4px; color: var(--white);
+      opacity: 0; animation: lf 0.6s ease 0.2s forwards;
+    }
+    .l-word span { color: var(--red); }
+    .l-bar {
+      width: 200px; height: 3px; background: rgba(255,59,48,0.15);
+      position: relative; overflow: hidden;
+      opacity: 0; animation: lf 0.5s ease 0.5s forwards;
+    }
+    .l-bar::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: var(--red);
+      animation: lb 1.3s ease 0.7s forwards;
+    }
+    @keyframes lf { to { opacity: 1; } }
+    @keyframes lb { to { left: 0; } }
+    #loader.hide { opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.2s; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 26px 64px;
+      transition: background 0.4s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,11,0.97);
+      padding: 16px 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px; letter-spacing: 3px;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray); text-decoration: none; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red); color: var(--white);
+      border: none; padding: 11px 26px; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .nav-cta:hover { background: #E0291E; }
+
+    /* HERO */
+    .hero {
+      height: 100vh; position: relative;
+      display: flex; align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(10,10,11,0.97) 10%, rgba(10,10,11,0.55) 60%, rgba(10,10,11,0.35) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=85') center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 64px 90px;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow-dash { width: 40px; height: 3px; background: var(--red); }
+    .hero-eyebrow span {
+      font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--steel);
+    }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(64px, 13vw, 168px);
+      line-height: 0.9; letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .hero-title .red { color: var(--red); }
+    .hero-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 32px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 32px;
+    }
+    .hero-desc {
+      font-size: 15px; line-height: 1.8; color: var(--gray);
+      max-width: 420px;
+    }
+    .hero-btns { display: flex; gap: 14px; }
+    .btn-red {
+      background: var(--red); color: var(--white);
+      padding: 16px 40px; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .btn-red:hover { background: #E0291E; }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 16px 40px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* STATS STRIP */
+    .stats {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      background: var(--red);
+    }
+    .stat-item {
+      padding: 36px 32px;
+      border-right: 1px solid rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 42px; color: var(--white); line-height: 1;
+    }
+    .stat-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.8); margin-top: 8px;
+    }
+
+    /* PROGRAMS */
+    .programs { padding: 110px 64px; background: var(--dark); }
+    .sec-eyebrow {
+      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 18px;
+    }
+    .sec-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(40px, 5.5vw, 76px);
+      letter-spacing: 1px; color: var(--white);
+      margin-bottom: 60px;
+    }
+    .programs-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px;
+    }
+    .program-card {
+      position: relative; overflow: hidden;
+      height: 460px; cursor: pointer;
+    }
+    .program-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.5) grayscale(0.3);
+      transition: transform 0.7s ease, filter 0.5s;
+    }
+    .program-card:hover img { transform: scale(1.06); filter: brightness(0.35) grayscale(0); }
+    .program-content {
+      position: absolute; inset: 0; padding: 36px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .program-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 13px; letter-spacing: 3px; color: var(--red);
+      margin-bottom: 10px;
+    }
+    .program-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 32px; letter-spacing: 1px; color: var(--white);
+      margin-bottom: 12px;
+    }
+    .program-desc {
+      font-size: 13px; line-height: 1.7; color: var(--steel);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .program-card:hover .program-desc { opacity: 0.8; transform: translateY(0); }
+
+    /* APPROACH */
+    .approach {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 640px; background: var(--black);
+    }
+    .approach-img { position: relative; overflow: hidden; }
+    .approach-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7) grayscale(0.2); }
+    .approach-text {
+      padding: 100px 72px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .gold-line { width: 48px; height: 3px; background: var(--red); margin: 24px 0 28px; }
+    .approach-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(36px, 4vw, 60px);
+      letter-spacing: 1px; color: var(--white); line-height: 1.1;
+    }
+    .approach-title span { color: var(--red); }
+    .approach-body {
+      font-size: 15px; line-height: 1.9; color: var(--gray);
+      margin-bottom: 18px;
+    }
+    .approach-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .approach-list li {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 14px; color: var(--steel);
+    }
+    .approach-list li::before {
+      content: ''; width: 8px; height: 8px; background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* COACHES */
+    .coaches { padding: 110px 64px; background: var(--dark); }
+    .coaches-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; margin-top: 60px;
+    }
+    .coach-card { background: var(--panel); }
+    .coach-img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: brightness(0.85) grayscale(0.3); }
+    .coach-info { padding: 28px 28px 32px; }
+    .coach-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px; letter-spacing: 1px; color: var(--white);
+      margin-bottom: 6px;
+    }
+    .coach-role {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 16px;
+    }
+    .coach-bio { font-size: 13px; line-height: 1.7; color: var(--gray); }
+
+    /* SCHEDULE */
+    .schedule { padding: 110px 64px; background: var(--black); }
+    .schedule-table { margin-top: 56px; }
+    .schedule-row {
+      display: grid; grid-template-columns: 140px 1fr 1fr 1fr;
+      gap: 24px; padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      align-items: center;
+    }
+    .schedule-row.head {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); padding-bottom: 16px;
+    }
+    .schedule-day {
+      font-family: 'Anton', sans-serif;
+      font-size: 20px; letter-spacing: 1px; color: var(--white);
+    }
+    .schedule-cell { font-size: 13px; color: var(--steel); line-height: 1.6; }
+    .schedule-cell span { display: block; font-size: 11px; color: var(--gray); margin-top: 3px; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 110px 64px; background: var(--dark); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; margin-top: 60px;
+    }
+    .testi-card { background: var(--panel); padding: 44px 36px; border-top: 3px solid transparent; transition: border-color 0.3s; }
+    .testi-card:hover { border-color: var(--red); }
+    .testi-stars { color: var(--red); letter-spacing: 3px; margin-bottom: 22px; font-size: 13px; }
+    .testi-quote { font-size: 15px; line-height: 1.75; color: var(--steel); margin-bottom: 28px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .testi-av { width: 42px; height: 42px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; color: var(--white); font-size: 16px; }
+    .testi-name { font-size: 13px; color: var(--white); font-weight: 500; }
+    .testi-role { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+    /* CTA */
+    .cta-section {
+      padding: 120px 64px;
+      background:
+        linear-gradient(to right, rgba(10,10,11,0.92), rgba(10,10,11,0.7)),
+        url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1800&q=85') center/cover no-repeat;
+      text-align: center;
+    }
+    .cta-section .sec-eyebrow { text-align: center; }
+    .cta-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(42px, 7vw, 96px);
+      letter-spacing: 1px; color: var(--white);
+      margin-bottom: 28px; line-height: 1.05;
+    }
+    .cta-title .red { color: var(--red); }
+    .cta-section p {
+      font-size: 15px; color: var(--gray); max-width: 460px;
+      margin: 0 auto 40px; line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer { background: #060607; padding: 72px 64px 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 32px;
+    }
+    .f-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px; letter-spacing: 3px; color: var(--white);
+      margin-bottom: 14px;
+    }
+    .f-logo span { color: var(--red); }
+    .f-desc { font-size: 13px; color: var(--gray); line-height: 1.8; max-width: 260px; }
+    .f-col h5 { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 20px; opacity: 0.85; }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .f-col ul li a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color 0.3s; }
+    .f-col ul li a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(111,113,119,0.5); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 18px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 24px 64px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stat-item { border-bottom: 1px solid rgba(0,0,0,0.15); }
+      .programs, .coaches, .schedule, .testimonials, .cta-section { padding: 64px 24px; }
+      .programs-grid, .coaches-grid, .testi-grid { grid-template-columns: 1fr; }
+      .approach { grid-template-columns: 1fr; }
+      .approach-img { min-height: 320px; }
+      .approach-text { padding: 56px 24px; }
+      .schedule-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+      .schedule-row.head { display: none; }
+      .schedule-cell::before { content: attr(data-label); display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 56px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-word">FORM<span>.</span></div>
+  <div class="l-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">FORM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Start Free Trial</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dash"></div>
+      <span>Strength & Performance Studio</span>
+    </div>
+    <h1 class="hero-title">
+      TRAIN<br>
+      <span class="red">HARDER.</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">FORM is a private training studio built for people who are serious about results — expert coaching, small group sizes, and programs built around your goals.</p>
+      <div class="hero-btns">
+        <button class="btn-red">Book Free Trial</button>
+        <button class="btn-outline">View Programs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">12<span>+</span></div>
+    <div class="stat-label">Years Open</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">850<span>+</span></div>
+    <div class="stat-label">Active Members</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">18</div>
+    <div class="stat-label">Expert Coaches</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24<span>/7</span></div>
+    <div class="stat-label">Access</div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="reveal">
+    <p class="sec-eyebrow">What We Offer</p>
+    <h2 class="sec-title">Our <span style="color:var(--red)">Programs</span></h2>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=85" alt="Strength Training"/>
+      <div class="program-content">
+        <div class="program-num">01 — STRENGTH</div>
+        <div class="program-name">Powerlifting</div>
+        <div class="program-desc">Build raw strength with structured progressive overload programming — squat, bench, deadlift focus with expert form coaching.</div>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=85" alt="HIIT Training"/>
+      <div class="program-content">
+        <div class="program-num">02 — CONDITIONING</div>
+        <div class="program-name">HIIT & Metcon</div>
+        <div class="program-desc">High-intensity interval training designed to torch fat, build endurance, and push your limits in 45-minute sessions.</div>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700&q=85" alt="Personal Training"/>
+      <div class="program-content">
+        <div class="program-num">03 — 1-ON-1</div>
+        <div class="program-name">Personal Training</div>
+        <div class="program-desc">Fully customized programming with a dedicated coach — nutrition guidance, form correction, and accountability.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="approach-img reveal">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=85" alt="Training"/>
+  </div>
+  <div class="approach-text reveal">
+    <p class="sec-eyebrow">Our Approach</p>
+    <h2 class="approach-title">Built on <span>data</span>,<br>driven by <span>coaching</span></h2>
+    <div class="gold-line"></div>
+    <p class="approach-body">Every member starts with a full movement assessment and goal-setting session. From there, your coach builds a program that adapts as you progress — tracked, measured, and adjusted weekly.</p>
+    <ul class="approach-list">
+      <li>Initial movement & strength assessment</li>
+      <li>Custom progressive programming</li>
+      <li>Weekly check-ins with your coach</li>
+      <li>Nutrition guidance included</li>
+      <li>Small group sizes — max 8 per class</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="coaches" id="coaches">
+  <div class="reveal">
+    <p class="sec-eyebrow">Meet The Team</p>
+    <h2 class="sec-title">Expert <span style="color:var(--red)">Coaches</span></h2>
+  </div>
+  <div class="coaches-grid">
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85" alt="Coach"/>
+      <div class="coach-info">
+        <div class="coach-name">Marcus Reid</div>
+        <div class="coach-role">Head Coach · Strength</div>
+        <p class="coach-bio">Former competitive powerlifter with 10 years of coaching experience. Specializes in strength progression and injury prevention.</p>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=85" alt="Coach"/>
+      <div class="coach-info">
+        <div class="coach-name">Elena Cruz</div>
+        <div class="coach-role">Coach · Conditioning</div>
+        <p class="coach-bio">Certified HIIT and mobility specialist. Helps members build endurance while protecting joints and recovery.</p>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1571019613452-2a3c1e8a7f6f?w=600&q=85" alt="Coach"/>
+      <div class="coach-info">
+        <div class="coach-name">Devon Brooks</div>
+        <div class="coach-role">Coach · Personal Training</div>
+        <p class="coach-bio">Nutrition-certified personal trainer focused on sustainable habit-building and long-term body composition goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="reveal">
+    <p class="sec-eyebrow">Class Schedule</p>
+    <h2 class="sec-title">Weekly <span style="color:var(--red)">Timetable</span></h2>
+  </div>
+  <div class="schedule-table reveal">
+    <div class="schedule-row head">
+      <div>Day</div>
+      <div>Morning</div>
+      <div>Afternoon</div>
+      <div>Evening</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">MON</div>
+      <div class="schedule-cell" data-label="Morning">Powerlifting<span>6:00 AM</span></div>
+      <div class="schedule-cell" data-label="Afternoon">Open Gym<span>12:00 PM</span></div>
+      <div class="schedule-cell" data-label="Evening">HIIT & Metcon<span>6:30 PM</span></div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">WED</div>
+      <div class="schedule-cell" data-label="Morning">HIIT & Metcon<span>6:00 AM</span></div>
+      <div class="schedule-cell" data-label="Afternoon">Personal Training<span>1:00 PM</span></div>
+      <div class="schedule-cell" data-label="Evening">Powerlifting<span>7:00 PM</span></div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">FRI</div>
+      <div class="schedule-cell" data-label="Morning">Powerlifting<span>6:00 AM</span></div>
+      <div class="schedule-cell" data-label="Afternoon">Open Gym<span>12:00 PM</span></div>
+      <div class="schedule-cell" data-label="Evening">HIIT & Metcon<span>6:30 PM</span></div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">SAT</div>
+      <div class="schedule-cell" data-label="Morning">Open Gym<span>8:00 AM – 2:00 PM</span></div>
+      <div class="schedule-cell" data-label="Afternoon">Community WOD<span>10:00 AM</span></div>
+      <div class="schedule-cell" data-label="Evening">Closed<span>—</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <p class="sec-eyebrow">Member Results</p>
+    <h2 class="sec-title">Real <span style="color:var(--red)">Results</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Added 60lbs to my deadlift in four months. Marcus's programming is no joke — structured, progressive, and it just works."</p>
+      <div class="testi-author">
+        <div class="testi-av">RK</div>
+        <div>
+          <div class="testi-name">Ryan K.</div>
+          <div class="testi-role">Member since 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The small group sizes make all the difference. Elena actually corrects your form — I've never felt safer lifting heavy."</p>
+      <div class="testi-author">
+        <div class="testi-av">SP</div>
+        <div>
+          <div class="testi-name">Sara P.</div>
+          <div class="testi-role">Member since 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Lost 22 pounds and feel stronger than I have in a decade. The nutrition guidance with personal training was the missing piece."</p>
+      <div class="testi-author">
+        <div class="testi-av">JT</div>
+        <div>
+          <div class="testi-name">James T.</div>
+          <div class="testi-role">Member since 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="sec-eyebrow">Ready To Start?</p>
+  <h2 class="cta-title">YOUR FIRST<br><span class="red">SESSION</span> IS FREE</h2>
+  <p>Book a free trial class and movement assessment with one of our coaches — no pressure, no commitment.</p>
+  <button class="btn-red" style="font-size:14px; padding:18px 48px;">Book Free Trial →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">FORM<span>.</span></div>
+      <p class="f-desc">A private strength and performance studio. Expert coaching, small groups, real results.</p>
+    </div>
+    <div class="f-col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="#">Powerlifting</a></li>
+        <li><a href="#">HIIT & Metcon</a></li>
+        <li><a href="#">Personal Training</a></li>
+        <li><a href="#">Nutrition Coaching</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Studio</h5>
+      <ul>
+        <li><a href="#">112 Industrial Ave</a></li>
+        <li><a href="#">Open 24/7 (Members)</a></li>
+        <li><a href="#">Staffed: 6am – 9pm</a></li>
+        <li><a href="#">Free Parking</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">hello@formstudio.fit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FORM Studio. All rights reserved.</p>
+    <p>Built for athletes, by athletes</p>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 2400);
+  });
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
